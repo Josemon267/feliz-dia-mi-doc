@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e2546b">
+<title>Feliz Día, mi doc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, íntima, una carta de amor escrita en primera persona.
+   IDEA: una "historia clínica del corazón": receta, signos vitales y diagnóstico… todo de amor.
+   PICTURE: ella de médica, grande, enmarcada en un corazón de pétalos que laten.
+   COLOUR/TYPE: blanco + rosado palo + rojo claro; Cormorant Garamond, Pinyon Script solo en dedicatorias, Jost.
+   LAYOUT: portada que se abre, bandas a lo ancho que alternan blanco y rosado, galería deslizable, cierre con promesa. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffafb,#1c0c11);--blush:light-dark(#ffe8ee,#2a121a);--rose:light-dark(#f6b3c2,#7a3448);
+--red:light-dark(#e2546b,#ff8a9c);--deep:light-dark(#5a1d2b,#ffe3ea);--ink:light-dark(#4a2a31,#f6dfe4);--card:light-dark(#ffffff,#2a141b);--line:light-dark(#f4ccd6,#4a2531)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:var(--deep);line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(34px,5vw,54px)}
+b,strong{font-weight:500}
+p{margin:0 0 1em;max-width:66ch}
+.s{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--red);font-weight:500;letter-spacing:.01em}
+.sc{font-family:"Pinyon Script",cursive;color:var(--red);font-weight:400;line-height:1.1}
+.band{padding:clamp(48px,7vw,104px) max(6vw,18px)}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--blush)}
+img{display:block;max-width:100%}
+/* portada */
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff 0,#ffe3ea 55%,#f8bccb 100%);transition:opacity .9s ease,visibility .9s}
+#cover.gone{opacity:0;visibility:hidden}
+.env{text-align:center;padding:24px}
+.env p{margin:0 auto 22px;color:#7a3344;font-size:18px}
+.env .big{font-size:clamp(58px,12vw,92px);color:#d63d58;line-height:1;margin-bottom:12px;display:block}
+.btn{font:500 16px "Jost",sans-serif;letter-spacing:.04em;border:0;border-radius:999px;padding:15px 30px;min-height:48px;background:#e2546b;color:#fff;cursor:pointer;box-shadow:0 10px 26px #e2546b55}
+.btn:focus-visible{outline:3px solid #5a1d2b;outline-offset:3px}
+.pulse{width:120px;height:120px;margin:0 auto 18px;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center;background:linear-gradient(160deg,var(--bg) 0,var(--blush) 100%)}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero .lead{font-size:clamp(18px,2vw,21px)}
+.frame{position:relative;aspect-ratio:4/5;max-width:470px;justify-self:center;width:100%}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:46% 46% 24px 24px / 34% 34% 24px 24px;box-shadow:0 30px 60px -20px #b8364f66;border:8px solid var(--card)}
+.tag{position:absolute;background:var(--card);border-radius:16px;padding:10px 16px;box-shadow:0 12px 30px -10px #b8364f55;font-size:15px;color:var(--deep)}
+.tag b{color:var(--red)}
+.t1{left:-6%;bottom:12%}.t2{right:-4%;top:10%}
+.ecg{display:block;width:100%;max-width:520px;height:60px;margin:6px auto 18px 0}
+@media(max-width:700px){.ecg{margin:4px auto 16px}}
+.ecg path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* carta */
+.letter{max-width:760px;margin:0 auto;background:var(--card);border-radius:24px;padding:clamp(28px,5vw,60px);box-shadow:0 20px 50px -25px #b8364f55;border:1px solid var(--line);position:relative}
+.letter .hi{font-size:clamp(42px,6vw,58px);display:block;margin-bottom:8px}
+.letter p{font-size:18px}
+/* duo */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.duo.rev .pic{order:2}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px -24px #b8364f77}
+.pic .mini{position:absolute;width:42%;aspect-ratio:1;right:-5%;bottom:-8%;border:6px solid var(--card);border-radius:20px}
+/* videos */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-top:28px}
+.reel{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:9/16;background:var(--rose);box-shadow:0 22px 44px -22px #b8364f88}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel button{display:grid;place-items:center;position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffdd;color:#c43a52;font-size:18px;cursor:pointer}
+.reel figcaption{position:absolute;left:14px;top:12px;background:#ffffffe6;color:#5a1d2b;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+/* logros */
+.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.mile{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.mile img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mile div{padding:14px 16px 18px;font-size:15px;line-height:1.5}
+.mile b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:23px;color:var(--deep);margin-bottom:2px}
+/* receta */
+.rx{max-width:720px;margin:0 auto;background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px -25px #b8364f55;overflow:hidden}
+.rx header{background:var(--red);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rx header strong{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px}
+.rx .body{padding:26px 28px 30px;background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px)}
+.rx .sym{font-family:"Cormorant Garamond",serif;font-size:54px;color:var(--red);line-height:1;float:left;margin:0 16px 0 0}
+.rx ol{margin:0;padding-left:1.2em;line-height:38px;overflow:hidden}
+.rx .firma{text-align:right;font-size:38px;margin-top:14px}
+/* galería */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(220px,28vw,320px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.gal figcaption{font-size:15px;padding:8px 4px 0;color:var(--ink)}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);background:var(--card);color:var(--red);font-size:20px;cursor:pointer}
+.galnav button:focus-visible,.reel button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* final */
+.final{background:linear-gradient(170deg,#f9c3cf 0,#e2546b 100%);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{margin-left:auto;margin-right:auto;font-size:19px}
+.final .s,.final .sc{color:#fff}
+.final img{width:min(560px,100%);margin:10px auto 30px;border-radius:24px;border:8px solid #fff;box-shadow:0 30px 60px -25px #5a1d2b}
+.final .big{font-size:clamp(56px,10vw,84px);display:block;margin-top:10px}
+footer{text-align:center;padding:22px;font-size:14px;color:var(--ink);opacity:.75}
+/* corazones */
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;color:#f08aa0;font-style:normal;animation:up linear forwards;opacity:.8}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ body{font-size:16.5px;line-height:1.7}
+ .band{padding:56px 22px}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:64px;padding-bottom:64px;gap:30px;text-align:center}
+ .hero p{margin-left:auto;margin-right:auto}
+ .hero h1{font-size:clamp(42px,12vw,56px)}
+ .frame{max-width:300px}.frame img{border-width:6px}
+ .tag{font-size:13px;padding:8px 12px;border-radius:12px}.t1{left:-4px;bottom:8%}.t2{right:-4px;top:6%}
+ .duo{grid-template-columns:minmax(0,1fr);gap:40px}.duo.rev .pic{order:0}
+ .pic{max-width:420px;margin:0 auto;width:100%}.pic .mini{right:-8px;bottom:-22px;width:40%;border-width:5px}
+ .letter{padding:30px 24px;border-radius:20px}.letter p{font-size:17px}
+ .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:24px -22px 0;padding:4px 22px 14px;scrollbar-width:none}
+ .reels::-webkit-scrollbar,.gal::-webkit-scrollbar{display:none}
+ .reel{flex:0 0 72%;scroll-snap-align:center;border-radius:20px}
+ .miles{gap:12px}.mile div{padding:10px 12px 14px;font-size:14px}.mile b{font-size:20px}
+ .rx header{padding:16px 20px}.rx .body{padding:22px 20px 24px}.rx .sym{font-size:42px;margin-right:10px}.rx ol{font-size:16px}
+ .gal{margin:0 -22px;padding:4px 22px 14px;scrollbar-width:none}.gal figure{flex-basis:74%}
+ .galnav{display:none}
+ .final img{border-width:6px}.final p{font-size:17px}
+ .hint{display:block}
+}
+.hint{display:none;font-size:13px;opacity:.7;margin-top:6px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<div id="cover" role="dialog" aria-label="Portada">
+  <div class="env">
+    <svg class="pulse" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88 8 46C-4 34 2 8 25 8c11 0 19 7 25 15 6-8 14-15 25-15 23 0 29 26 17 38Z" fill="#e2546b"/><path d="M22 46h14l5-11 8 22 6-15 4 4h19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="sc big">Para mi doc</span>
+    <p>Hoy 3 de diciembre, te quiero felicitar por algo muy importante</p>
+    <button class="btn" id="open">Ábrelo, mi niña ♥</button>
+  </div>
+</div>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<header class="band hero">
+  <div class="wrap" style="max-width:none">
+    <span class="s" style="font-size:clamp(26px,3.4vw,36px)">Mi vida, mi amor, mi niña…</span>
+    <h1>Feliz Día del Médico, <em>mi doc</em></h1>
+    <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34h150l12-20 14 40 14-30 10 10h90c8 0 10-22 22-22s14 22 22 22h40l12-26 16 46 12-20h176"/></svg>
+    <p class="lead">Hoy el mundo celebra a quienes cuidan la vida de otros. Yo celebro a la persona que, además, cuida la mía. Esta página es solo para ti, mi mediloca.</p>
+  </div>
+  <div class="frame">
+    <img src="doc-azul.jpg" alt="Ella sonriendo con su uniforme azul frente al hospital">
+    <div class="tag t2">Diagnóstico: <b>la mejor médica</b></div>
+    <div class="tag t1">Pulso: <b>acelerado por ti ♥</b></div>
+  </div>
+</header>
+
+<section class="band">
+  <article class="letter rv">
+    <span class="sc hi">Mi amor,</span>
+    <p>Hoy quiero detenerme un momento para decirte todo lo que a veces se me queda guardado. Verte convertida en médica ha sido uno de los regalos más bonitos que me ha dado la vida. No solo por el título, sino por la forma en que lo llevas: con el corazón por delante.</p>
+    <p>Me siento profundamente orgulloso de ti, mi niña. De cada madrugada estudiando, de cada turno largo, de cada vez que pensaste que no podías y aun así seguiste. Todo lo que has logrado es tuyo, y me hace feliz poder verlo de cerca.</p>
+  </article>
+</section>
+
+<section class="band alt">
+  <div class="wrap duo">
+    <div class="pic rv"><img src="bata-blanca.jpg" alt="Ella con bata blanca mirando hacia atrás y sonriendo"><img class="mini" src="guante-anillo.jpg" alt="Su mano con guante azul"></div>
+    <div class="rv">
+      <span class="s" style="font-size:clamp(22px,3vw,28px)">Tu superpoder</span>
+      <h2>La empatía con la que tratas a cada paciente</h2>
+      <p>Lo que más admiro de ti no se aprende en ningún libro: la manera en que miras a tus pacientes. Los escuchas, les explicas con paciencia, les tomas la mano cuando tienen miedo y los tratas como personas, no como un número más.</p>
+      <p>Mi doc, ese don de hacer sentir a alguien acompañado en su peor momento es lo que te hace una gran médica… y una persona todavía más grande.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="s" style="font-size:clamp(22px,3vw,28px)">Mi doc en acción</span>
+    <h2>Me encanta verte vestida de médica</h2>
+    <p>Y me encanta escucharte hablar con pasión de lo que amas ser. Se te iluminan los ojos, mi amor. Podría oírte por horas.</p>
+    <div class="reels">
+      <figure class="reel rv"><video src="sutura.mp4" poster="poster-sutura.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Manos de cirujana</figcaption><button aria-label="Activar sonido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></figure>
+      <figure class="reel rv"><video src="mirada.mp4" poster="poster-mirada.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Esa mirada</figcaption><button aria-label="Activar sonido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></figure>
+      <figure class="reel rv"><video src="tapabocas.mp4" poster="poster-tapabocas.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Lista para el turno</figcaption><button aria-label="Activar sonido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></figure>
+    </div>
+    <p class="hint">Desliza para ver más →</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <span class="s" style="font-size:clamp(22px,3vw,28px)">Lo orgulloso que estoy</span>
+    <h2>Todo lo que has logrado, mi niña</h2>
+    <p>Cada foto es una meta que perseguiste con disciplina y con amor. Y cada una me recuerda lo afortunado que soy de caminar a tu lado.</p>
+    <div class="miles">
+      <div class="mile rv"><img src="grado-toga.jpg" alt="Ella con toga sosteniendo su diploma"><div><b>El diploma</b>Años de esfuerzo en una hoja que vale toda una vida.</div></div>
+      <div class="mile rv"><img src="grado-banda.jpg" alt="Ella con la banda azul de graduada"><div><b>La noche del grado</b>La sonrisa de quien sabe que lo logró.</div></div>
+      <div class="mile rv"><img src="discurso.jpg" alt="Ella dando un discurso en el atril"><div><b>Tu voz</b>Hablando frente a todos con la seguridad de quien ama lo que hace.</div></div>
+      <div class="mile rv"><img src="pin-egresados.jpg" alt="Pin de egresados de la universidad"><div><b>Egresada</b>Ser, saber y servir: tú lo vives todos los días.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap duo rev">
+    <div class="pic rv"><img src="ambulancia.jpg" alt="Ella de uniforme dentro de una ambulancia"><img class="mini" src="scrubs-negro.jpg" alt="Ella con uniforme negro sonriendo"></div>
+    <div class="rv">
+      <span class="s" style="font-size:clamp(22px,3vw,28px)">Nunca bajaste la guardia</span>
+      <h2>Fuerte, incluso cuando nadie lo veía</h2>
+      <p>Te ha tocado enfrentar situaciones muy difíciles: turnos agotadores, noches sin dormir, momentos de mucha presión y decisiones que pesan. Y aun así, mi vida, en ningún momento bajaste la guardia.</p>
+      <p>Has sabido levantarte con dignidad y con la cabeza en alto. Esa fortaleza tuya me inspira más de lo que te imaginas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap duo">
+    <div class="pic rv"><img src="risa-encaje.jpg" alt="Ella riendo con una blusa blanca de encaje"></div>
+    <div class="rv">
+      <span class="s" style="font-size:clamp(22px,3vw,28px)">Gracias, de corazón</span>
+      <h2>Por cuidar a mi abuela como si fuera tuya</h2>
+      <p>Nunca voy a olvidar lo que hiciste por mi abuela. Cuando ella necesitó una médica que la guiara, que la ayudara y que velara para que le dieran una buena atención, ahí estabas tú.</p>
+      <p>Lo hiciste con paciencia, con cariño y sin que nadie te lo pidiera. Eso dice todo de quién eres, mi amor. Gracias, gracias y mil veces gracias.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="rx rv">
+    <header><strong>Fórmula médica</strong><span>Paciente: mi mediloca · 3 dic</span></header>
+    <div class="body">
+      <span class="sym">℞</span>
+      <ol>
+        <li>Seguir soñando en grande, sin límite de dosis.</li>
+        <li>Luchar por todo lo que deseas y amas.</li>
+        <li>Recordar a diario que eres una gran médica y una gran persona.</li>
+        <li>Recibir abrazos míos cada vez que el día sea pesado.</li>
+        <li>Celebrar cada logro, por pequeño que parezca.</li>
+      </ol>
+      <div class="sc firma">Tu novio que te ama</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <span class="s" style="font-size:clamp(22px,3vw,28px)">Mi médica favorita</span>
+    <h2>Momentos que me roban el corazón</h2>
+    <div class="galnav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos">
+      <figure><img src="selfie-espejo.jpg" alt="Selfie en el espejo con uniforme azul" loading="lazy"><figcaption>Mi doc más coqueta</figcaption></figure>
+      <figure><img src="scrubs-negro.jpg" alt="Ella sonriendo con uniforme negro" loading="lazy"><figcaption>Esa sonrisa que cura</figcaption></figure>
+      <figure><img src="mi-grado-juntos.jpg" alt="Los dos en la celebración del grado" loading="lazy"><figcaption>Tu celebración, nuestro orgullo</figcaption></figure>
+      <figure><img src="vestido-rosa.jpg" alt="Ella con un vestido rosado" loading="lazy"><figcaption>Mi niña linda</figcaption></figure>
+      <figure><img src="guante-anillo.jpg" alt="Su mano con guante azul" loading="lazy"><figcaption>Manos que cuidan</figcaption></figure>
+      <figure><img src="doc-azul.jpg" alt="Ella de uniforme azul frente al hospital" loading="lazy"><figcaption>Feliz en su lugar</figcaption></figure>
+    </div>
+    <p class="hint">Desliza para ver más →</p>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <span class="s" style="font-size:clamp(24px,3vw,30px)">Mi promesa</span>
+    <h2>Aquí voy a estar, toda la vida</h2>
+    <img src="corazon-juntos.jpg" alt="Los dos formando un corazón con las manos">
+    <p>Espero estar aquí toda la vida para celebrarte cada logro, para aplaudirte en cada meta y para abrazarte fuerte cuando las cosas no sean fáciles. Tú cuidas a todos; déjame a mí cuidarte a ti.</p>
+    <p>Feliz Día del Médico, mi vida, mi amor, mi niña, mi doc, mi mediloca. Te amo con todo lo que soy.</p>
+    <span class="sc big">Te amo</span>
+  </div>
+</section>
+
+<footer>Hecho con todo mi amor para la mejor médica del mundo · 3 de diciembre de 2026</footer>
+
+<script>
+{
+const ON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',OFF='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const cover=document.getElementById('cover'),hearts=document.getElementById('hearts');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n){if(calm)return;for(let k=0;k<n;k++){const h=document.createElement('i');h.textContent='♥';h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*26)+'px';h.style.animationDuration=(4+Math.random()*4)+'s';h.style.animationDelay=(Math.random()*1.5)+'s';hearts.appendChild(h);setTimeout(()=>h.remove(),10000)}}
+document.getElementById('open').addEventListener('click',()=>{cover.classList.add('gone');document.body.style.overflow='';burst(36);setInterval(()=>burst(3),2500)});
+document.body.style.overflow='hidden';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.reel').forEach(r=>{const v=r.querySelector('video'),b=r.querySelector('button');
+ b.addEventListener('click',()=>{document.querySelectorAll('.reel video').forEach(o=>{if(o!==v){o.muted=true;o.parentElement.querySelector('button').innerHTML=OFF}});v.muted=!v.muted;b.innerHTML=v.muted?OFF:ON;b.setAttribute('aria-label',v.muted?'Activar sonido':'Silenciar');v.play().catch(()=>{})})});
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
